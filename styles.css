@@ -1,0 +1,192 @@
+/* ---------- Colors & type (edit these to restyle the whole site) ---------- */
+:root {
+  --bg: #e3eef9;          /* pale ice blue from the mock-up */
+  --text: #2b3138;
+  --muted: #6b7681;
+  --accent: #4a6a8a;
+  --rule: #c9d7e6;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+a { color: var(--accent); }
+
+/* ---------- Home page ---------- */
+.home {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 4vw;
+  display: flex;
+  flex-direction: column;  /* words stacked vertically on every screen */
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 5vh, 3.5rem);   /* space between the three words */
+}
+
+.home nav a {
+  display: block;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.home nav a:hover,
+.home nav a:focus-visible {
+  transform: translateY(-4px);
+  opacity: 0.8;
+}
+
+.home nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+  border-radius: 4px;
+}
+
+.home nav img {
+  display: block;
+  /* Word height: as big as fits. 12vh keeps all three on screen,
+     12.5vw keeps RESEARCH from overflowing narrow screens. */
+  height: clamp(40px, min(12vh, 12.5vw), 140px);
+  width: auto;
+}
+
+/* ---------- Inner pages ---------- */
+.site-header {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-header a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-header a:hover,
+.site-header a[aria-current="page"] {
+  color: var(--text);
+}
+
+.site-header .home-link {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+main.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.page-title {
+  margin: 0 0 2.5rem;
+}
+
+.page-title img {
+  height: clamp(40px, 7vw, 64px);
+  width: auto;
+  display: block;
+}
+
+h2 {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.25rem;
+}
+
+/* About page: optional photo beside the intro */
+.intro {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.photo {
+  width: 180px;
+  aspect-ratio: 4 / 5;
+  background: var(--rule);
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+@media (max-width: 600px) {
+  .intro { grid-template-columns: 1fr; }
+}
+
+/* Research page: list of entries */
+.entries {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.entries li {
+  margin-bottom: 1.75rem;
+}
+
+.entries .meta {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.entries .links {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  margin: 0.3rem 0 0;
+}
+
+.entries .links a { margin-right: 1rem; }
+
+.site-footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
