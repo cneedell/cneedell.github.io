@@ -149,22 +149,27 @@ h3 {
 /* About page: optional photo beside the intro */
 .intro {
   display: grid;
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 200px 1fr;
   gap: 2rem;
   align-items: start;
 }
 
 .photo {
-  width: 180px;
+  width: 200px;
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
+  margin-top: 0.45em;   /* lines the photo up with the top of the text */
   background: #e9edf2;
   border-radius: 4px;
   object-fit: cover;
 }
 
+/* Start the text flush with the top of the photo */
+.intro > div > p:first-child { margin-top: 0; }
+
 @media (max-width: 600px) {
   .intro { grid-template-columns: 1fr; }
+  .photo { margin-top: 0; }
 }
 
 /* Research page: list of entries */
