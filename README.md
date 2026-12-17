@@ -36,5 +36,5 @@ Optional: a custom domain (e.g. `yourname.com`, about $10 to $15 a year) can be 
 
 ## Editing text
 
-Search each HTML file for "Lorem" and "Your Name" and replace with your own words.
+Search each HTML file for "Lorem" and replace with your own words.
 To add a publication, copy one `<li>...</li>` block in `research.html`.
