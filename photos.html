@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photos · Caroline Needell</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="home-link" href="index.html">Caroline Needell</a>
+    <nav aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="etc.html" aria-current="page">Etc.</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <p class="back"><a href="etc.html">&larr; Etc.</a></p>
+    <h1 class="page-title"><img src="assets/photos.png" alt="Photos"></h1>
+
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+
+    <!-- To add a photo: put the file in assets/photos/ and copy one <figure> block,
+         changing both file names, the alt text (a short description of the photo)
+         and the caption. Click a photo on the site to see it full size. -->
+    <div class="gallery">
+      <figure>
+        <a href="assets/photos/placeholder-1.jpg"><img src="assets/photos/placeholder-1.jpg" alt="Lorem ipsum" loading="lazy"></a>
+        <figcaption>Lorem ipsum dolor sit amet, 2026</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/photos/placeholder-2.jpg"><img src="assets/photos/placeholder-2.jpg" alt="Lorem ipsum" loading="lazy"></a>
+        <figcaption>Lorem ipsum dolor sit amet, 2026</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/photos/placeholder-3.jpg"><img src="assets/photos/placeholder-3.jpg" alt="Lorem ipsum" loading="lazy"></a>
+        <figcaption>Lorem ipsum dolor sit amet, 2026</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/photos/placeholder-4.jpg"><img src="assets/photos/placeholder-4.jpg" alt="Lorem ipsum" loading="lazy"></a>
+        <figcaption>Lorem ipsum dolor sit amet, 2026</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/photos/placeholder-5.jpg"><img src="assets/photos/placeholder-5.jpg" alt="Lorem ipsum" loading="lazy"></a>
+        <figcaption>Lorem ipsum dolor sit amet, 2026</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/photos/placeholder-6.jpg"><img src="assets/photos/placeholder-6.jpg" alt="Lorem ipsum" loading="lazy"></a>
+        <figcaption>Lorem ipsum dolor sit amet, 2026</figcaption>
+      </figure>
+    </div>
+
+    <dialog class="lightbox" aria-label="Photo viewer">
+      <button class="lightbox-close" aria-label="Close">&times;</button>
+      <img src="" alt="">
+      <p class="lightbox-caption"></p>
+    </dialog>
+
+    <script>
+      // Opens a clicked photo full size; click anywhere or press Esc to close.
+      const box = document.querySelector('.lightbox');
+      document.querySelectorAll('.gallery a').forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          const img = link.querySelector('img');
+          box.querySelector('img').src = link.href;
+          box.querySelector('img').alt = img.alt;
+          box.querySelector('.lightbox-caption').textContent =
+            link.closest('figure').querySelector('figcaption')?.textContent || '';
+          box.showModal();
+        });
+      });
+      box.addEventListener('click', () => box.close());
+    </script>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Caroline Needell
+  </footer>
+</body>
+</html>

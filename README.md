@@ -6,6 +6,8 @@ A plain HTML/CSS site with no build step. Open `index.html` in a browser to prev
 
 - `index.html`: home page with the three word-links
 - `about.html`, `research.html`, `etc.html`: inner pages (lorem ipsum placeholders)
+- `photos.html`: field-work photo gallery (linked from Etc.). Photos go in `assets/photos/`.
+- `projects.html`: list of blog-style project posts (linked from Etc.). Each post is its own file in `projects/`; copy `projects/example-post.html` to start a new one.
 - `styles.css`: all styling. Colors and fonts are at the top under `:root`.
 - `assets/`: the word images
 
