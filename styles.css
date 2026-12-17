@@ -67,6 +67,16 @@ a { color: var(--accent); }
   width: auto;
 }
 
+/* Desktop: larger words with more space between them */
+@media (min-width: 900px) {
+  .home nav ul {
+    gap: clamp(2.5rem, 8vh, 5rem);
+  }
+  .home nav img {
+    height: clamp(40px, min(15vh, 14vw), 180px);
+  }
+}
+
 /* ---------- Inner pages ---------- */
 .site-header {
   max-width: 760px;
